@@ -11,9 +11,7 @@ const useStore = create((set) => ({
     setState: (payload) => {
         if (payload.type === 'showUI') {
             set({ visible: true, value: payload.value })
-        }
-
-        if (payload.type === 'hideUI') {
+        } else if (payload.type === 'hideUI') {
             SendNuiCallback('close', {}, res => {
                 set({ visible: false })
             })
