@@ -20,13 +20,11 @@ export function App() {
         data: {}
       });
     }
-  }, []);
+  }, [setState]);
 
   return (
       <WindowListener>
-        {visible == true ? 
-          <Homepage />
-        : void (0)}
+        {visible && <Homepage />}
       </WindowListener>
   )
 }

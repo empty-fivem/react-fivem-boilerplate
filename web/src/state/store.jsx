@@ -9,11 +9,11 @@ const useStore = create((set) => ({
     resetState: () => set({ value: "", buttonValue: false }),
 
     setState: (payload) => {
-        if (payload.type == 'showUI') {
+        if (payload.type === 'showUI') {
             set({ visible: true, value: payload.value })
         }
 
-        if (payload.type == 'hideUI') {
+        if (payload.type === 'hideUI') {
             SendNuiCallback('close', {}, res => {
                 set({ visible: false })
             })

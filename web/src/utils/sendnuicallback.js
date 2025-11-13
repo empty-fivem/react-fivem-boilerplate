@@ -9,9 +9,18 @@ const SendNuiCallback = async (endpoint, data, cb) => {
             body: JSON.stringify(data || {})
         });
         const responseData = await response.json();
-        cb(responseData);
+        
+        // Support both callback and promise-based patterns
+        if (cb) {
+            cb(responseData);
+        }
+        return responseData;
     } catch (error) {
         console.error('Callback Error:', error);
+        if (cb) {
+            cb(null);
+        }
+        return null;
     }
 };
 
